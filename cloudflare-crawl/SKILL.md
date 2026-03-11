@@ -1,6 +1,6 @@
 ---
 name: cloudflare-crawl
-description: Use the Cloudflare Browser Rendering /crawl REST API to crawl websites, extract content as HTML/Markdown/JSON, and build knowledge bases. Use when the user wants to crawl a site, scrape pages, extract structured data from websites, or build RAG pipelines with web content via the Cloudflare API.
+description: Use the Cloudflare Browser Rendering /crawl REST API to crawl websites, extract content as HTML/Markdown/JSON, and build knowledge bases. Also covers making websites crawlable — robots.txt, sitemaps, WAF skip rules, semantic HTML, and Cloudflare AI Crawl Control. Use when the user wants to crawl a site, scrape pages, extract structured data, build RAG pipelines via the Cloudflare API, or make their site crawlable by Cloudflare's crawler.
 license: MIT
 metadata:
   author: port
@@ -10,6 +10,10 @@ metadata:
 # Cloudflare Browser Rendering /crawl Endpoint
 
 Crawl websites and extract content using Cloudflare's Browser Rendering REST API. Supports HTML, Markdown, and structured JSON output. Currently in open beta, available on Workers Free and Paid plans.
+
+This skill covers both sides:
+- **Consuming the API** — crawling sites and extracting content (this file)
+- **Making sites crawlable** — robots.txt, sitemaps, WAF rules, semantic HTML (see [references/making-sites-crawlable.md](references/making-sites-crawlable.md))
 
 ## Workflow
 
@@ -231,6 +235,17 @@ curl -X DELETE "https://api.cloudflare.com/client/v4/accounts/{account_id}/brows
 - **Slow crawls**: Use `render: false` for static content. Block unnecessary resources with `rejectResourceTypes`. Run multiple smaller crawls.
 - **Cancelled due to limits**: Use `render: false`, increase `maxAge` for caching, reduce `limit`, or upgrade to Workers Paid plan.
 - **JSON extraction issues**: Write detailed extraction prompts, define a response schema, or specify a custom AI model.
+
+## Making Your Site Crawlable
+
+If the user is a site owner wanting their content to be crawlable, see [references/making-sites-crawlable.md](references/making-sites-crawlable.md) for detailed guidance on:
+
+- **robots.txt** — allowing the crawler and setting crawl-delay
+- **XML sitemaps** — structure and `<lastmod>` for incremental crawls
+- **WAF skip rules** — bypassing Bot Management/WAF/Turnstile for the crawler
+- **Cloudflare AI Crawl Control** — monitoring and managing AI crawler access
+- **Semantic HTML** — clean structure for better markdown/JSON extraction
+- **JSON extraction optimization** — consistent layouts and clear labeling
 
 ## Important Notes
 
